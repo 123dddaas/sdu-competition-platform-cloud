@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#0b326b">
+  <title>山东大学竞赛服务与管理平台</title>
+  <link rel="stylesheet" href="styles.css?v=20261208-2">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span>SDU</span>
+          <i></i>
+        </div>
+        <div class="brand-copy">
+          <strong>竞赛服务与管理平台</strong>
+          <span>山东大学 · 学生工作</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="平台导航">
+        <button class="nav-item is-active" data-page="profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 8a7 7 0 0 0-14 0"/></svg>
+          <span>个人信息</span>
+          <em>01</em>
+        </button>
+        <button class="nav-item" data-page="competitions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3a4 4 0 0 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 11v6m-4 4h8m-6-4h4"/></svg>
+          <span>比赛信息</span>
+          <em>02</em>
+        </button>
+        <button class="nav-item" data-page="teachers">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M6 7v13m12-13v13M3 20h18M8 11h3m-3 4h3m4-4h1m-1 4h1M9 4h6l1 3H8l1-3Z"/></svg>
+          <span>指导老师</span>
+          <em>03</em>
+        </button>
+        <button class="nav-item" data-page="resources">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6l2 2h8v13H4V5Zm4 7h8m-8 4h6"/></svg>
+          <span>综测文件</span>
+          <em>04</em>
+        </button>
+        <button class="nav-item" data-page="calculator">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8v3H8V7Zm0 6h2m3 0h3m-8 3h2m3 0h3"/></svg>
+          <span>综测计算</span>
+          <em>05</em>
+        </button>
+        <button class="nav-item" data-page="teammates">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7-1a3 3 0 1 0 0-6m-7 9c-4 0-6 2-6 5h12c0-3-2-5-6-5Zm7-1c3 0 5 2 5 4v2h-5"/></svg>
+          <span>找队友</span>
+          <em>06</em>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="review-entry" data-action="open-review">
+          <span class="review-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l2 2 4-5M5 4h14v16H5V4Z"/></svg>
+          </span>
+          <span><strong>内容审核</strong><small>审核补充内容</small></span>
+          <b id="pending-count">0</b>
+        </button>
+        <p class="sidebar-note">数据仅用于校内竞赛服务演示</p>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button menu-button" data-action="toggle-menu" aria-label="打开菜单">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="page-heading">
+          <p id="page-kicker">个人工作台</p>
+          <h1 id="page-title">个人信息</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="mode-pill" id="connection-mode" title="当前数据连接状态">
+            <i></i><span>本地模式</span>
+          </button>
+          <button class="icon-button" data-action="print-page" aria-label="打印当前页面" title="打印当前页面为 PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7v-7Z"/></svg>
+          </button>
+          <button class="icon-button has-dot" data-action="open-reminders" aria-label="查看提醒">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9Zm4 12h4"/></svg>
+          </button>
+          <button class="profile-chip" data-page="profile">
+            <span class="avatar" id="header-avatar">山</span>
+            <span class="profile-chip-copy"><strong id="header-name">未完善信息</strong><small id="header-college">完善个人信息后开始</small></span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <section class="page is-active" id="page-profile" data-page-panel="profile"></section>
+        <section class="page" id="page-competitions" data-page-panel="competitions"></section>
+        <section class="page" id="page-teachers" data-page-panel="teachers"></section>
+        <section class="page" id="page-resources" data-page-panel="resources"></section>
+        <section class="page" id="page-calculator" data-page-panel="calculator"></section>
+        <section class="page" id="page-teammates" data-page-panel="teammates"></section>
+      </main>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" data-action="close-modal"></div>
+  <div class="modal-root" id="modal-root" aria-live="polite"></div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="cloud-config.js?v=20261208-2"></script>
+  <script src="cloud-adapter.js?v=20261208-2"></script>
+  <script src="data.js?v=20261208-2"></script>
+  <script src="app.js?v=20261208-2"></script>
+</body>
+</html>
