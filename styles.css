@@ -3240,7 +3240,13 @@ svg {
 
   .sidebar.is-open {
     visibility: visible;
+    z-index: 76;
     transform: none;
+  }
+
+  .drawer-backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .workspace {
